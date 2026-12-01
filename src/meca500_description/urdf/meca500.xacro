@@ -2,15 +2,15 @@
   <!-- Base link is the center of the robot's bottom plate -->
   <link name="meca_base_link">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.095" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/visual/meca_500_r3_base.dae" />
+        <box size="0.400 0.400 0.190" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.095" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/collision/meca_500_r3_base.stl" />
+        <box size="0.400 0.400 0.190" />
       </geometry>
     </collision>
   </link>
@@ -18,21 +18,21 @@
   <!-- Joint 1 -->
   <link name="meca_axis_1_link">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.072" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/visual/meca_500_r3_j1.dae" />
+        <cylinder radius="0.170" length="0.144" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.072" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/collision/meca_500_r3_j1.stl" />
+        <cylinder radius="0.170" length="0.144" />
       </geometry>
     </collision>
   </link>
 
   <joint name="joint1" type="revolute">
-    <origin xyz="0.012498 0 0.091" rpy="0 0 0" />
+    <origin xyz="0 0 0.190" rpy="0 0 0" />
     <parent link="meca_base_link" />
     <child link="meca_axis_1_link" />
     <axis xyz="0 0 1" />
@@ -42,21 +42,61 @@
   <!-- Joint 2 -->
   <link name="meca_axis_2_link">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.17975" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/visual/meca_500_r3_j2.dae" />
+        <cylinder radius="0.050" length="0.2405" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.17975" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/collision/meca_500_r3_j2.stl" />
+        <cylinder radius="0.050" length="0.2405" />
       </geometry>
     </collision>
-  </link>
+
+    <!-- Pivot horizontal de la membrure #1 : Ø119, longueur 109.5 mm (confirme) -->
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0595" length="0.1095" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0595" length="0.1095" />
+      </geometry>
+    </collision>
+           <!-- Raccord #1 vers #2 : partie mince Ø99 (confirme) -->
+    <visual>
+      <origin xyz="0 0.0435 0.250" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0495" length="0.087" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.0435 0.250" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0495" length="0.087" />
+      </geometry>
+    </collision>
+    <!-- Raccord #1 vers #2 : partie large Ø119 (confirme), longueur 38.5 mm -->
+    <visual>
+      <origin xyz="0 0.10625 0.250" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0595" length="0.0385" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0.10625 0.250" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0595" length="0.0385" />
+      </geometry>
+    </collision>
+      </link>
 
   <joint name="joint2" type="revolute">
-    <origin xyz="0 0 0.044" rpy="0 0 0" />
+    <origin xyz="0 0 0.144" rpy="0 0 0" />
     <parent link="meca_axis_1_link" />
     <child link="meca_axis_2_link" />
     <axis xyz="0 1 0" />
@@ -66,21 +106,21 @@
   <!-- Joint 3 -->
   <link name="meca_axis_3_link">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/visual/meca_500_r3_j3.dae" />
+        <cylinder radius="0.0595" length="0.250" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0.125" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/collision/meca_500_r3_j3.stl" />
+        <cylinder radius="0.0595" length="0.250" />
       </geometry>
     </collision>
   </link>
 
   <joint name="joint3" type="revolute">
-    <origin xyz="0 0 0.135" rpy="0 0 0" />
+    <origin xyz="0 0.185 0.250" rpy="0 0 0" />
     <parent link="meca_axis_2_link" />
     <child link="meca_axis_3_link" />
     <axis xyz="0 1 0" />
@@ -90,52 +130,81 @@
   <!-- Joint 4 -->
   <link name="meca_axis_4_link">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0.125 0 0" rpy="0 1.5708 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/visual/meca_500_r3_j4.dae" />
+        <cylinder radius="0.0595" length="0.250" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0.125 0 0" rpy="0 1.5708 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/collision/meca_500_r3_j4.stl" />
+        <cylinder radius="0.0595" length="0.250" />
+      </geometry>
+    </collision>
+        <!-- Raccord #2 vers #3 (selle, 37 mm ).diametre 99 mm -->
+    <visual>
+      <origin xyz="0 0 -0.051" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0495" length="0.037" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.051" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0495" length="0.037" />
+      </geometry>
+    </collision>
+    <!-- Raccord #3 vers #4 (37 mm ). diametre 99 mm -->
+    <visual>
+      <origin xyz="0.2685 0 0" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.0495" length="0.037" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0.2685 0 0" rpy="0 1.5708 0" />
+      <geometry>
+        <cylinder radius="0.0495" length="0.037" />
       </geometry>
     </collision>
   </link>
 
   <joint name="joint4" type="revolute">
-    <origin xyz="0 0 0.038" rpy="0 0 0" />
+    <origin xyz="0 0 0.3195" rpy="0 0 0" />
     <parent link="meca_axis_3_link" />
     <child link="meca_axis_4_link" />
-    <axis xyz="1 0 0" />
+    <axis xyz="0 0 1" />
     <limit effort="10.0" velocity="5.23599" lower="-2.96706" upper="2.96706" />
   </joint>
 
   <!-- Joint 5 -->
   <link name="meca_axis_5_link">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0.125 0" rpy="1.5708 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/visual/meca_500_r3_j5.dae" />
+        <cylinder radius="0.0595" length="0.250" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0.125 0" rpy="1.5708 0 0" />
       <geometry>
-        <mesh filename="package://meca500_description/meshes/collision/meca_500_r3_j5.stl" />
+        <cylinder radius="0.0595" length="0.250" />
       </geometry>
     </collision>
   </link>
 
   <joint name="joint5" type="revolute">
-    <origin xyz="0.12 0 0" rpy="0 0 0" />
+    <origin xyz="0.3195 0 0" rpy="0 0 0" />
     <parent link="meca_axis_4_link" />
     <child link="meca_axis_5_link" />
-    <axis xyz="0 1 0" />
+    <axis xyz="1 0 0" />
     <limit effort="10.0" velocity="5.23599" lower="-2.00713" upper="2.00713" />
   </joint>
 
-  <!-- Joint 6 -->
+
+  <!-- Joint 6 : entre la membrure #4 et la piece finale
+   (piece pas encore definie). Garde pour l'instant.
+    A verifier : position, axe et mesh (mesh du Meca500 d'origine) -->
   <link name="meca_axis_6_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -152,7 +221,7 @@
   </link>
 
   <joint name="joint6" type="revolute">
-    <origin xyz="0.07 0 0" rpy="0 0 0" />
+    <origin xyz="0 0.250 0" rpy="0 0 0" />
     <parent link="meca_axis_5_link" />
     <child link="meca_axis_6_link" />
     <axis xyz="1 0 0" />
